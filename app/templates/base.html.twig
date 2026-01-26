@@ -1,17 +1,92 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+		<title>
+			{% block title %}VéhiLoc
+			{% endblock %}
+		</title>
+
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🚗</text></svg>">
+
+		{% block stylesheets %}
+			<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+		{% endblock %}
+
+		{% block javascripts %}
+			{% block importmap %}
+				{{ importmap('app') }}
+			{% endblock %}
+		{% endblock %}
+	</head>
+
+	<body>
+
+		<header>
+			<nav>
+				<a href="{{ path('app_accueil') }}">
+					<img src="{{ asset('assets/img/logo.png') }}" alt="VéhiLoc"/>
+				</a>
+
+				<a href="{{ path('voiture_add') }}" class="btn-nav">Ajouter une voiture</a>
+			</nav>
+			{% block hero %}{% endblock %}
+		</header>
+
+		<main>
+			{% block body %}{% endblock %}
+		</main>
+
+		<section id="promises">
+			<div>
+				<h2>La promesse Véhicloc</h2>
+				<div class="promise">
+					<img src="assets/icons/insurance.png" alt="Assurance et Assistance">
+					<div class="promise-text">
+						<h3>Assurance et Assistance</h3>
+						<p>Votre tranquillité d'esprit est notre priorité. Toutes nos locations mensuelles incluent une assurance complète et une assistance routière, pour garantir une conduite en toute sécurité.</p>
+					</div>
+				</div>
+				<div class="promise">
+					<img src="assets/icons/booking.png" alt="Réservation facile">
+					<div class="promise-text">
+						<h3>Réservation facile</h3>
+						<p>Notre plateforme vous permet de réserver votre voiture en quelques clics. Sélectionnez vos dates, choisissez le modèle qui vous convient et finalisez votre réservation en un rien de temps.</p>
+					</div>
+				</div>
+			</div>
+			<div>
+				<img src="assets/img/promise.png" alt="La promesse Véhicloc">
+			</div>
+		</section>
+
+		<footer>
+			<h2>Conduire avec nous</h2>
+			<nav>
+				<ul>
+					<li>
+						<a href="#">Mentions légales</a>
+					</li>
+					<li>
+						<a href="#">Nous contacter</a>
+					</li>
+					<li>
+						<a href="#"><img src="{{ asset('assets/icons/instagram.png') }}" alt="Instagram"/></a>
+						<a href="#"><img src="{{ asset('assets/icons/facebook.png') }}" alt="Facebook"/></a>
+					</li>
+				</ul>
+				<ul>
+					<li>
+						<a href="#">Données personnelles</a>
+					</li>
+					<li>
+						<a href="#">Questions fréquentes</a>
+					</li>
+					<li class="copyright">© VéhiLoc 2023</li>
+				</ul>
+			</nav>
+		</footer>
+
+	</body>
 </html>
